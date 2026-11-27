@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CasaVista - Favorites</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="site-header">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">&#8962;</span> CasaVista</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a id="home-link" href="index.html">Home</a>
+        <a id="buy-link" href="properties.html?purpose=Buy">Buy</a>
+        <a id="rent-link" href="properties.html?purpose=Rent">Rent</a>
+        <a id="favorites-link" href="favorites.html"><span class="favorites-label">Favorites <span id="favorites-count" class="count-badge">0</span></span></a>
+        <span id="user-display-name" class="nav-user" hidden></span>
+        <a id="login-link" href="login.html">Login</a>
+        <button id="logout-button" type="button" hidden>Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="favorite-notification" class="success" hidden aria-live="polite"></div>
+
+    <h1>Favorite properties</h1>
+    <p id="favorites-summary" class="page-intro">Saved properties: 0</p>
+    <p id="favorites-empty-message" class="muted" hidden>You have no favorite properties yet.</p>
+    <div id="favorites-list" class="favorites-list"></div>
+  </main>
+
+  <footer>
+    <div class="site-footer">
+      <span>CasaVista is an educational simulation. No real listings or payments are involved.</span>
+      <button id="reset-demo-button" type="button">Reset Demo Data</button>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CasaVista - Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="site-header">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">&#8962;</span> CasaVista</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a id="home-link" href="index.html">Home</a>
+        <a id="buy-link" href="properties.html?purpose=Buy">Buy</a>
+        <a id="rent-link" href="properties.html?purpose=Rent">Rent</a>
+        <a id="favorites-link" href="favorites.html"><span class="favorites-label">Favorites <span id="favorites-count" class="count-badge">0</span></span></a>
+        <span id="user-display-name" class="nav-user" hidden></span>
+        <a id="login-link" href="login.html">Login</a>
+        <button id="logout-button" type="button" hidden>Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="favorite-notification" class="success" hidden aria-live="polite"></div>
+
+    <h1>Login</h1>
+    <section class="panel auth-card" aria-labelledby="login-heading">
+      <h2 id="login-heading">Demo account</h2>
+      <p class="auth-note">This is an educational authentication simulation. Do not enter a real password or personal information.</p>
+      <p class="muted">Email: test@casavista.example<br>Password: Test123!</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username">
+          <div id="login-email-error" class="error" hidden></div>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="password-row">
+            <input id="login-password" type="password" autocomplete="current-password">
+            <button id="show-password-button" type="button">Show Password</button>
+          </div>
+          <div id="login-password-error" class="error" hidden></div>
+        </div>
+        <div id="login-error" class="error" hidden></div>
+        <div id="login-spinner" class="loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>Logging in...
+        </div>
+        <button id="login-button" class="primary" type="submit">Login</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="site-footer">
+      <span>CasaVista is an educational simulation. No real listings or payments are involved.</span>
+      <button id="reset-demo-button" type="button">Reset Demo Data</button>
+    </div>
+  </footer>
+</body>
+</html>

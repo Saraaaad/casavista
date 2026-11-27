@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CasaVista - Property Details</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/property.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="site-header">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">&#8962;</span> CasaVista</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a id="home-link" href="index.html">Home</a>
+        <a id="buy-link" href="properties.html?purpose=Buy">Buy</a>
+        <a id="rent-link" href="properties.html?purpose=Rent">Rent</a>
+        <a id="favorites-link" href="favorites.html"><span class="favorites-label">Favorites <span id="favorites-count" class="count-badge">0</span></span></a>
+        <span id="user-display-name" class="nav-user" hidden></span>
+        <a id="login-link" href="login.html">Login</a>
+        <button id="logout-button" type="button" hidden>Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="favorite-notification" class="success" hidden aria-live="polite"></div>
+
+    <h1 id="property-title">Loading property...</h1>
+    <div id="property-not-found" class="error" hidden>Property not found.</div>
+
+    <section id="property-details" hidden aria-labelledby="property-title">
+      <div class="detail-layout">
+        <div id="property-placeholder" class="property-placeholder">
+          <span class="house-icon" aria-hidden="true">&#8962;</span>
+          <span id="property-type-placeholder" class="property-type-label"></span>
+        </div>
+        <div>
+          <table class="details-table">
+            <tbody>
+              <tr><th scope="row">Price</th><td id="property-price"></td></tr>
+              <tr><th scope="row">City</th><td id="property-city"></td></tr>
+              <tr><th scope="row">Property type</th><td id="property-type-detail"></td></tr>
+              <tr><th scope="row">Listing purpose</th><td id="property-purpose"></td></tr>
+              <tr><th scope="row">Bedrooms</th><td id="property-bedrooms"></td></tr>
+              <tr><th scope="row">Bathrooms</th><td id="property-bathrooms"></td></tr>
+              <tr><th scope="row">Area</th><td id="property-area"></td></tr>
+              <tr><th scope="row">Furnished</th><td id="property-furnished"></td></tr>
+              <tr><th scope="row">Parking</th><td id="property-parking"></td></tr>
+            </tbody>
+          </table>
+          <h2>Description</h2>
+          <p id="property-description"></p>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <button id="add-favorite-button" type="button" data-testid="favorite-button">Add to Favorites</button>
+        <button id="contact-agent-button" class="primary" type="button">Contact Agent</button>
+        <a id="back-to-results" class="button" href="properties.html?purpose=Buy">Back to Results</a>
+      </div>
+    </section>
+
+    <div id="contact-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+      <div class="modal">
+        <form id="contact-form" class="modal-content" novalidate>
+          <h2 id="contact-modal-title">Contact Agent</h2>
+          <p class="auth-note">Simulation only. Do not enter real personal information.</p>
+          <div class="field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" type="text" autocomplete="name">
+            <div id="contact-name-error" class="error" hidden></div>
+          </div>
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" type="email" autocomplete="email">
+            <div id="contact-email-error" class="error" hidden></div>
+          </div>
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="4"></textarea>
+            <div id="contact-message-error" class="error" hidden></div>
+          </div>
+          <div id="contact-spinner" class="loading" hidden>
+            <span class="spinner" aria-hidden="true"></span>Sending message...
+          </div>
+          <div id="contact-success" class="success" hidden>Your message has been sent successfully.</div>
+          <div class="modal-actions">
+            <button id="send-message-button" class="primary" type="submit">Send</button>
+            <button id="close-modal-button" type="button">Close</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="site-footer">
+      <span>CasaVista is an educational simulation. No real listings or payments are involved.</span>
+      <button id="reset-demo-button" type="button">Reset Demo Data</button>
+    </div>
+  </footer>
+</body>
+</html>

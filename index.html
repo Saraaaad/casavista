@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CasaVista - Home</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="site-header">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">&#8962;</span> CasaVista</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a id="home-link" href="index.html">Home</a>
+        <a id="buy-link" href="properties.html?purpose=Buy">Buy</a>
+        <a id="rent-link" href="properties.html?purpose=Rent">Rent</a>
+        <a id="favorites-link" href="favorites.html"><span class="favorites-label">Favorites <span id="favorites-count" class="count-badge">0</span></span></a>
+        <span id="user-display-name" class="nav-user" hidden></span>
+        <a id="login-link" href="login.html">Login</a>
+        <button id="logout-button" type="button" hidden>Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="favorite-notification" class="success" hidden aria-live="polite"></div>
+
+    <h1>Find your next home with CasaVista</h1>
+    <p class="page-intro">A simple real estate demo site for Selenium test automation practice.</p>
+
+    <section class="panel" aria-labelledby="search-heading">
+      <h2 id="search-heading">Search properties</h2>
+      <form id="search-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <span class="field-label">Purpose</span>
+            <div class="radio-group">
+              <label for="buy-radio"><input id="buy-radio" type="radio" name="purpose" value="Buy" checked> Buy</label>
+              <label for="rent-radio"><input id="rent-radio" type="radio" name="purpose" value="Rent"> Rent</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="city-input">City</label>
+            <input id="city-input" type="text" autocomplete="off" placeholder="Enter a city">
+            <ul id="city-suggestions" class="suggestions" hidden></ul>
+            <div id="city-error" class="error" hidden></div>
+          </div>
+          <div class="field">
+            <label for="property-type">Property type</label>
+            <select id="property-type">
+              <option value="All">All</option>
+              <option value="Apartment">Apartment</option>
+              <option value="House">House</option>
+              <option value="Villa">Villa</option>
+              <option value="Studio">Studio</option>
+            </select>
+          </div>
+          <div class="field">
+            <button id="search-button" class="primary" type="submit">Search</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Featured properties</h2>
+      <div id="featured-properties" class="property-grid">
+        <p class="muted">Loading featured properties...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="site-footer">
+      <span>CasaVista is an educational simulation. No real listings or payments are involved.</span>
+      <button id="reset-demo-button" type="button">Reset Demo Data</button>
+    </div>
+  </footer>
+</body>
+</html>
